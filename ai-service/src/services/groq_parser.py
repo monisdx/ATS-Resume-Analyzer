@@ -2,13 +2,12 @@ import os
 import json 
 import logging
 from typing import Dict
+from config import GROQ_MODEL
 
 from groq import Groq
 
 logger=logging.getLogger('ats_resume_scorer')
 
-
-GROQ_MODEL='llama-3.3-70b-versatile'
 
 _client=None
 

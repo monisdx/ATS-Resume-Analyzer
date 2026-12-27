@@ -11,7 +11,7 @@ from config import(
     SPACY_MODEL_PRIMARY, 
     SPACY_MODEL_SECONDARY, SENTENCE_TRANSFORMER_MODEL
 )
-# from backend.api.routes import router
+from api.routes import router
 
 logger=logging.getLogger('ats_resume_scorer')
 
@@ -58,21 +58,21 @@ app.add_middleware(
 
 )
 
-# app.include_router(router)
+app.include_router(router)
 
-# @app.get('/')
-# async def root():
-#     return {
-#         'name':      'ATS Resume Analyzer API',
-#         'version':   '2.0.0',
-#         'endpoints': {
-#             'POST   /api/v1/analyze-resume': 'Analyze a resume',
-#             'GET    /api/v1/history':        'Get user history',
-#             'DELETE /api/v1/history/:id':    'Delete a history entry',
-#             'GET    /api/v1/health':         'Health check',
-#             'POST   /api/v1/generate-pdf':   'Generate PDF report from data',
-#         },
-#     }
+@app.get('/')
+async def root():
+    return {
+        'name':      'ATS Resume Analyzer API',
+        'version':   '2.0.0',
+        'endpoints': {
+            'POST   /api/v1/analyze-resume': 'Analyze a resume',
+            'GET    /api/v1/history':        'Get user history',
+            'DELETE /api/v1/history/:id':    'Delete a history entry',
+            'GET    /api/v1/health':         'Health check',
+            'POST   /api/v1/generate-pdf':   'Generate PDF report from data',
+        },
+    }
 
 if __name__=='__main__':
     import uvicorn

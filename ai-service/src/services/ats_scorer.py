@@ -6,7 +6,7 @@ from typing import Dict, List, Optional, Tuple
 
 from utils.file_utils import log_warning
 from config import SCORE_WEIGHTS, JD_KEYWORD_WEIGHT,JD_SEMANTIC_WEIGHT
-from utils.matching import fuzzy_match_keywords
+from utils.matching import fuzzy_match_keywords, normalize_skill
 
 ZIP_CODE_PATTERN = r'\b\d{5}(?:-\d{4})?\b'
 
@@ -90,12 +90,15 @@ def _calculate_semantic_similarity(skill: str, text: str, embedder: SentenceTran
         return 0.0
 
 def _skill_matches(skill: str, text: str, embedder: SentenceTransformer, threshold: float) -> Tuple[bool, float]:
+    text_lower = text.lower()
+    candidates = {skill.lower(), normalize_skill(skill)}
 
-    #fast, o(n) directly check if skill is a substring of the text (case-insensitive)
-    if skill.lower() in text.lower():
-        return True, 1.0
-    
-    #slow, semantic similarity check using sentence embeddings
+    # Fast whole-word/token check (avoids 'C' matching every word containing 'c')
+    for candidate in candidates:
+        if candidate and re.search(rf'(?<!\w){re.escape(candidate)}(?!\w)', text_lower):
+            return True, 1.0
+
+    # Semantic similarity check using sentence embeddings
     sim = _calculate_semantic_similarity(skill, text, embedder)
     return sim >= threshold, sim
 
@@ -132,7 +135,8 @@ def validate_skills_with_projects(
         max_similarity    = 0.0
 
         for project in projects:
-            project_text = f"{project.get('title', '')} {project.get('description', '')}"
+            techs = ' '.join(project.get('technologies', []) or [])
+            project_text = f"{project.get('title', '')} {project.get('description', '')} {techs}"
             matched, sim = _skill_matches(skill, project_text, embedder, threshold)
             max_similarity = max(max_similarity, sim)
 
@@ -171,19 +175,16 @@ def _calc_formatting_score(parsed_resume: Dict, text: str) -> float:
     exp_entries  = [e for e in parsed_resume.get('experience', []) if isinstance(e, dict)]
     edu_entries  = [e for e in parsed_resume.get('education', [])  if isinstance(e, dict)]
     skills       = parsed_resume.get('skills', [])
-    summary      = parsed_resume.get('professional_summary', '')
     proj_entries = [p for p in parsed_resume.get('projects', [])   if isinstance(p, dict)]
 
     if exp_entries and any(e.get('job_title') or e.get('description') for e in exp_entries):
-        score += 3.0
+        score += 3.5
     if edu_entries:
-        score += 2.0
+        score += 2.5
     if len(skills) >= 3:
         score += 2.0
-    if len(summary) > 30:
-        score += 1.5
     if proj_entries:
-        score += 1.5
+        score += 2.0
 
     bullet_count = sum(
         1 for line in text.split('\n')
@@ -192,8 +193,7 @@ def _calc_formatting_score(parsed_resume: Dict, text: str) -> float:
     score += _tier_score(bullet_count, [(15,5.0),(10,4.0),(5,3.0),(3,2.0),(1,1.0)])
 
     filled = sum(1 for has_it in [
-        bool(exp_entries), bool(edu_entries), bool(skills),
-        bool(summary.strip()), bool(proj_entries),
+        bool(exp_entries), bool(edu_entries), bool(skills), bool(proj_entries),
     ] if has_it)
     score += _tier_score(filled, [(4,5.0),(3,4.0),(2,3.0),(1,2.0)])
 
@@ -330,8 +330,8 @@ def calculate_overall_score(
     bonuses   = {}
     score     = base_score
 
-    if grammar_results.get('penalty_applied', 0.0) > 0:
-        penalties['grammar'] = grammar_results['penalty_applied']
+    # if grammar_results.get('penalty_applied', 0.0) > 0:
+    #     penalties['grammar'] = grammar_results['penalty_applied']
 
     if location_results.get('penalty_applied', 0.0) > 0:
         penalties['location_privacy'] = location_results['penalty_applied']
@@ -344,9 +344,9 @@ def calculate_overall_score(
         bonuses['good_skill_validation'] = 1.0
         score += 1.0
 
-    if grammar_results.get('total_errors', 0) == 0:
-        bonuses['perfect_grammar'] = 1.0
-        score += 1.0
+    # if grammar_results.get('total_errors', 0) == 0:
+    #     bonuses['perfect_grammar'] = 1.0
+    #     score += 1.0
 
     if jd_keywords and len(jd_keywords) > 0:
         all_resume_terms = list(set((keywords or []) + (skills or [])))

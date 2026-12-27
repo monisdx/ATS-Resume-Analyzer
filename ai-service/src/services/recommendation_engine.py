@@ -270,7 +270,6 @@ def generate_formatting_recommendations(
         'experience': "Add a clear 'Experience' or 'Work History' section",
         'education':  "Add an 'Education' section with your qualifications",
         'skills':     "Add a 'Skills' section listing your technical and soft skills",
-        'summary':    "Consider adding a 'Summary' or 'Objective' section at the top",
         'projects':   "Consider adding a 'Projects' section to showcase your work",
     }
 
@@ -281,7 +280,7 @@ def generate_formatting_recommendations(
             missing_sections.append((section_name, suggestion))
 
     core_missing     = [(n, s) for n, s in missing_sections if n in ['experience', 'education', 'skills']]
-    optional_missing = [(n, s) for n, s in missing_sections if n in ['summary', 'projects']]
+    optional_missing = [(n, s) for n, s in missing_sections if n in ['projects']]
 
     if core_missing:
         recommendations.append(Recommendation(

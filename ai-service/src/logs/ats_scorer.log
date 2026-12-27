@@ -1,0 +1,248 @@
+2026-12-27 18:23:00,323 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:23:00,323 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:23:08,272 - INFO - Loaded en_core_web_md
+2026-12-27 18:23:08,273 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:23:40,476 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:23:40,476 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:32:18,173 - ERROR - File parsing failed: failed to find libmagic.  Check your installation
+2026-12-27 18:33:39,943 - INFO - shutting down the api!!
+2026-12-27 18:33:49,839 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:33:49,839 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:34:04,911 - INFO - Loaded en_core_web_md
+2026-12-27 18:34:04,912 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:34:58,215 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:34:58,215 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:35:09,047 - INFO - shutting down the api!!
+2026-12-27 18:35:13,765 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:35:13,765 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:35:22,071 - INFO - Loaded en_core_web_md
+2026-12-27 18:35:22,072 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:35:37,211 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:35:37,211 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:36:23,747 - INFO - parse_Resume_file: parsing file :Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:36:24,132 - INFO - parse_resume_file: Extracted 3252 chars from Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:36:24,132 - INFO - Parsed 'Monis_Khan_Resume_single_page (4).pdf': 3252 chars extracted
+2026-12-27 18:36:26,708 - ERROR - Full analysis pipeline failed: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-12-27 18:37:14,898 - INFO - shutting down the api!!
+2026-12-27 18:37:19,117 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:37:19,117 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:37:24,854 - INFO - Loaded en_core_web_md
+2026-12-27 18:37:24,854 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:37:38,298 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:37:38,298 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:38:31,037 - INFO - shutting down the api!!
+2026-12-27 18:38:36,842 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:38:36,842 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:38:46,431 - INFO - Loaded en_core_web_md
+2026-12-27 18:38:46,431 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:39:07,923 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:39:07,923 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:39:11,965 - INFO - shutting down the api!!
+2026-12-27 18:39:16,437 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:39:16,437 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:39:24,994 - INFO - Loaded en_core_web_md
+2026-12-27 18:39:24,995 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:39:55,530 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:39:55,531 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:39:55,646 - INFO - shutting down the api!!
+2026-12-27 18:39:58,754 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:39:58,754 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:40:04,897 - INFO - Loaded en_core_web_md
+2026-12-27 18:40:04,897 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:40:16,680 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:40:16,680 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:41:02,327 - INFO - parse_Resume_file: parsing file :Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:41:02,811 - INFO - parse_resume_file: Extracted 3252 chars from Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:41:02,812 - INFO - Parsed 'Monis_Khan_Resume_single_page (4).pdf': 3252 chars extracted
+2026-12-27 18:41:05,655 - ERROR - Full analysis pipeline failed: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-12-27 18:42:56,840 - INFO - shutting down the api!!
+2026-12-27 18:43:03,772 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:43:03,772 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:43:14,924 - INFO - Loaded en_core_web_md
+2026-12-27 18:43:14,924 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:43:36,323 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:43:36,323 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:43:37,198 - INFO - shutting down the api!!
+2026-12-27 18:43:42,229 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:43:42,229 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:43:50,722 - INFO - Loaded en_core_web_md
+2026-12-27 18:43:50,722 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:44:03,573 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:44:03,573 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:44:03,687 - INFO - shutting down the api!!
+2026-12-27 18:44:06,097 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:44:06,097 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:44:10,782 - INFO - Loaded en_core_web_md
+2026-12-27 18:44:10,782 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:44:21,547 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:44:21,547 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:45:46,657 - INFO - parse_Resume_file: parsing file :Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:45:47,142 - INFO - parse_resume_file: Extracted 3252 chars from Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:45:47,142 - INFO - Parsed 'Monis_Khan_Resume_single_page (4).pdf': 3252 chars extracted
+2026-12-27 18:45:52,070 - INFO - Groq parsed summary: ''
+2026-12-27 18:45:52,070 - INFO - Groq parsed skills count: 20
+2026-12-27 18:45:52,070 - INFO - Groq parsed experience count: 1
+2026-12-27 18:49:42,415 - INFO - shutting down the api!!
+2026-12-27 18:49:49,480 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:49:49,480 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:49:58,301 - INFO - Loaded en_core_web_md
+2026-12-27 18:49:58,302 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:50:17,106 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:50:17,106 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:51:00,434 - INFO - shutting down the api!!
+2026-12-27 18:51:04,180 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:51:04,180 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:51:09,639 - INFO - Loaded en_core_web_md
+2026-12-27 18:51:09,639 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:51:20,776 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:51:20,776 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:51:53,059 - INFO - parse_Resume_file: parsing file :Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:51:53,572 - INFO - parse_resume_file: Extracted 3252 chars from Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:51:53,573 - INFO - Parsed 'Monis_Khan_Resume_single_page (4).pdf': 3252 chars extracted
+2026-12-27 18:51:58,091 - INFO - Groq parsed summary: ''
+2026-12-27 18:51:58,092 - INFO - Groq parsed skills count: 20
+2026-12-27 18:51:58,092 - INFO - Groq parsed experience count: 1
+2026-12-27 18:54:32,252 - INFO - shutting down the api!!
+2026-12-27 18:54:37,450 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 18:54:37,450 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 18:54:44,304 - INFO - Loaded en_core_web_md
+2026-12-27 18:54:44,304 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 18:55:00,884 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 18:55:00,884 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 18:55:13,882 - INFO - parse_Resume_file: parsing file :Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:55:14,337 - INFO - parse_resume_file: Extracted 3252 chars from Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:55:14,337 - INFO - Parsed 'Monis_Khan_Resume_single_page (4).pdf': 3252 chars extracted
+2026-12-27 18:55:19,473 - INFO - Groq parsed summary: ''
+2026-12-27 18:55:19,473 - INFO - Groq parsed skills count: 26
+2026-12-27 18:55:19,474 - INFO - Groq parsed experience count: 1
+2026-12-27 18:57:43,856 - INFO - parse_Resume_file: parsing file :Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:57:44,361 - INFO - parse_resume_file: Extracted 3252 chars from Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 18:57:44,362 - INFO - Parsed 'Monis_Khan_Resume_single_page (4).pdf': 3252 chars extracted
+2026-12-27 18:57:47,344 - INFO - Groq parsed summary: ''
+2026-12-27 18:57:47,345 - INFO - Groq parsed skills count: 28
+2026-12-27 18:57:47,345 - INFO - Groq parsed experience count: 1
+2026-12-27 19:00:57,927 - INFO - shutting down the api!!
+2026-12-27 19:01:05,425 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:01:05,426 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:01:14,399 - INFO - Loaded en_core_web_md
+2026-12-27 19:01:14,399 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:01:35,872 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:01:35,872 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:02:00,777 - INFO - shutting down the api!!
+2026-12-27 19:02:08,622 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:02:08,622 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:02:18,380 - INFO - Loaded en_core_web_md
+2026-12-27 19:02:18,380 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:02:44,024 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:02:44,024 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:02:44,138 - INFO - shutting down the api!!
+2026-12-27 19:02:48,015 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:02:48,016 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:02:56,190 - INFO - Loaded en_core_web_md
+2026-12-27 19:02:56,190 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:03:12,754 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:03:12,754 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:03:12,859 - INFO - shutting down the api!!
+2026-12-27 19:03:15,673 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:03:15,673 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:03:20,519 - INFO - Loaded en_core_web_md
+2026-12-27 19:03:20,519 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:03:32,322 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:03:32,322 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:03:48,175 - INFO - shutting down the api!!
+2026-12-27 19:03:53,759 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:03:53,759 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:04:02,385 - INFO - Loaded en_core_web_md
+2026-12-27 19:04:02,385 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:04:19,642 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:04:19,642 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:04:23,348 - INFO - shutting down the api!!
+2026-12-27 19:04:28,217 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:04:28,217 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:04:35,258 - INFO - Loaded en_core_web_md
+2026-12-27 19:04:35,258 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:05:06,752 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:05:06,754 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:08:10,846 - INFO - parse_Resume_file: parsing file :Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 19:08:11,270 - INFO - parse_resume_file: Extracted 3252 chars from Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 19:08:11,271 - INFO - Parsed 'Monis_Khan_Resume_single_page (4).pdf': 3252 chars extracted
+2026-12-27 19:08:17,022 - INFO - Groq parsed summary: ''
+2026-12-27 19:08:17,022 - INFO - Groq parsed skills count: 28
+2026-12-27 19:08:17,022 - INFO - Groq parsed experience count: 1
+2026-12-27 19:19:18,906 - INFO - shutting down the api!!
+2026-12-27 19:19:25,985 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:19:25,985 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:19:32,258 - INFO - Loaded en_core_web_md
+2026-12-27 19:19:32,258 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:19:51,639 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:19:51,639 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:23:19,159 - INFO - shutting down the api!!
+2026-12-27 19:24:01,231 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:24:01,231 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:24:12,236 - INFO - Loaded en_core_web_md
+2026-12-27 19:24:12,236 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:24:42,057 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:24:42,057 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:25:06,656 - INFO - shutting down the api!!
+2026-12-27 19:25:10,920 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:25:10,921 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:25:16,947 - INFO - Loaded en_core_web_md
+2026-12-27 19:25:16,948 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:25:34,807 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:25:34,807 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:25:34,912 - INFO - shutting down the api!!
+2026-12-27 19:25:37,687 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:25:37,687 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:25:43,553 - INFO - Loaded en_core_web_md
+2026-12-27 19:25:43,553 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:25:56,480 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:25:56,480 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:25:56,595 - INFO - shutting down the api!!
+2026-12-27 19:25:58,861 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:25:58,861 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:26:03,176 - INFO - Loaded en_core_web_md
+2026-12-27 19:26:03,176 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:26:12,802 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:26:12,803 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:28:48,338 - INFO - parse_Resume_file: parsing file :Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 19:28:48,460 - INFO - parse_resume_file: Extracted 3252 chars from Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 19:28:48,461 - INFO - Parsed 'Monis_Khan_Resume_single_page (4).pdf': 3252 chars extracted
+2026-12-27 19:28:48,461 - INFO - parse_Resume_file: parsing file :Job-Description-React-Dev.pdf
+2026-12-27 19:28:51,509 - INFO - parse_resume_file: Extracted 2744 chars from Job-Description-React-Dev.pdf
+2026-12-27 19:28:51,509 - INFO - Parsed JD 'Job-Description-React-Dev.pdf': 2744 chars extracted
+2026-12-27 19:28:55,119 - INFO - Groq parsed summary: ''
+2026-12-27 19:28:55,120 - INFO - Groq parsed skills count: 20
+2026-12-27 19:28:55,120 - INFO - Groq parsed experience count: 1
+2026-12-27 19:29:02,720 - WARNING - Groq JD parse: first attempt returned invalid JSON, retrying...
+2026-12-27 19:29:16,650 - ERROR - Full analysis pipeline failed: Groq returned unparseable response after retry. Raw response:
+
+2026-12-27 19:29:45,307 - INFO - parse_Resume_file: parsing file :Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 19:29:45,430 - INFO - parse_resume_file: Extracted 3252 chars from Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 19:29:45,430 - INFO - Parsed 'Monis_Khan_Resume_single_page (4).pdf': 3252 chars extracted
+2026-12-27 19:29:45,430 - INFO - parse_Resume_file: parsing file :Job-Description-React-Dev.pdf
+2026-12-27 19:29:47,617 - INFO - parse_resume_file: Extracted 2744 chars from Job-Description-React-Dev.pdf
+2026-12-27 19:29:47,617 - INFO - Parsed JD 'Job-Description-React-Dev.pdf': 2744 chars extracted
+2026-12-27 19:30:00,160 - INFO - Groq parsed summary: ''
+2026-12-27 19:30:00,160 - INFO - Groq parsed skills count: 20
+2026-12-27 19:30:00,160 - INFO - Groq parsed experience count: 1
+2026-12-27 19:30:11,689 - WARNING - Groq JD parse: first attempt returned invalid JSON, retrying...
+2026-12-27 19:30:43,358 - ERROR - Full analysis pipeline failed: Groq returned unparseable response after retry. Raw response:
+
+2026-12-27 19:31:29,701 - INFO - shutting down the api!!
+2026-12-27 19:31:35,446 - INFO - Starting ATS Resume Analyzer API...
+2026-12-27 19:31:35,446 - INFO - Loading spaCy NLP model: en_core_web_md
+2026-12-27 19:31:41,155 - INFO - Loaded en_core_web_md
+2026-12-27 19:31:41,156 - INFO - Loading SentenceTransformer: all-MiniLM-L6-v2
+2026-12-27 19:31:55,005 - INFO - Loaded all-MiniLM-L6-v2
+2026-12-27 19:31:55,006 - INFO - All models loaded. API is ready to serve requests.
+2026-12-27 19:32:22,359 - INFO - parse_Resume_file: parsing file :Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 19:32:22,518 - INFO - parse_resume_file: Extracted 3252 chars from Monis_Khan_Resume_single_page (4).pdf
+2026-12-27 19:32:22,518 - INFO - Parsed 'Monis_Khan_Resume_single_page (4).pdf': 3252 chars extracted
+2026-12-27 19:32:22,518 - INFO - parse_Resume_file: parsing file :Job-Description-React-Dev.pdf
+2026-12-27 19:32:24,946 - INFO - parse_resume_file: Extracted 2744 chars from Job-Description-React-Dev.pdf
+2026-12-27 19:32:24,946 - INFO - Parsed JD 'Job-Description-React-Dev.pdf': 2744 chars extracted
+2026-12-27 19:32:28,514 - INFO - Groq parsed summary: ''
+2026-12-27 19:32:28,515 - INFO - Groq parsed skills count: 20
+2026-12-27 19:32:28,515 - INFO - Groq parsed experience count: 1
+2026-12-27 19:32:36,129 - WARNING - Groq JD parse: first attempt returned invalid JSON, retrying...
+2026-12-27 19:43:14,196 - INFO - shutting down the api!!

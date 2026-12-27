@@ -1,6 +1,11 @@
 import io
-import magic
+import os
 from typing import Tuple, Optional
+
+try:
+    import magic
+except Exception:
+    magic = None
 
 import pdfplumber
 from docx import Document
@@ -26,7 +31,32 @@ class FileParsingError(Exception):
 class FileValidationError(Exception):
     pass
 
-def validate_file(file_data:bytes, filename:str)->Tuple[bool, str, Optional[str]]:
+def _detect_file_type(file_data: bytes, filename: str) -> Optional[str]:
+    """Detect file type via libmagic when available, falling back to magic bytes + extension."""
+    ext = os.path.splitext(filename or '')[1].lower()
+
+    if magic is not None:
+        try:
+            mime_type = magic.from_buffer(file_data, mime=True)
+            if mime_type in SUPPORTED_MIME_TYPES:
+                return SUPPORTED_MIME_TYPES[mime_type]
+            # libmagic often reports .docx files as application/zip
+            if mime_type == 'application/zip' and ext == '.docx':
+                return 'docx'
+        except Exception:
+            pass
+
+    if file_data.startswith(b'%PDF-'):
+        return 'pdf'
+    if file_data.startswith(b'PK\x03\x04') and ext == '.docx':
+        return 'docx'
+    if file_data.startswith(b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1') and ext == '.doc':
+        return 'doc'
+
+    return None
+
+
+def validate_file(file_data: bytes, filename: str) -> Tuple[bool, str, Optional[str]]:
     file_size_bytes = len(file_data)
     if file_size_bytes > MAX_FILE_SIZE_BYTES:
         size_mb = file_size_bytes / (1024 * 1024)
@@ -34,25 +64,18 @@ def validate_file(file_data:bytes, filename:str)->Tuple[bool, str, Optional[str]
             f'File size ({size_mb:.2f} MB) exceeds the maximum of {MAX_FILE_SIZE_MB} MB. '
             'Please upload a smaller file or compress your resume.'
         ), None
-    
-    if file_size_bytes==0:
-        return False, 'uploade file is empty...please check the file you have uploaded and try again'
-    
-    try:
-        mime_type=magic.from_buffer(file_data, mime=True)
-    except Exception as e:
-        return False, f"error detemining the file type : {e}", None
-    
-    if mime_type not in SUPPORTED_MIME_TYPES:
-        supported=', '.join(SUPPORTED_MIME_TYPES.values()).upper()
-        return False, (
-            f'Unsupported file type: {mime_type}. '
-            f'Please upload one of: {supported}.'
-        ), None
-    
-    
 
-    return True, '', SUPPORTED_MIME_TYPES[mime_type]
+    if file_size_bytes == 0:
+        return False, 'Uploaded file is empty. Please check the file and try again.', None
+
+    file_type = _detect_file_type(file_data, filename)
+    if not file_type:
+        supported = ', '.join(SUPPORTED_MIME_TYPES.values()).upper()
+        return False, (
+            f'Unsupported file type. Please upload one of: {supported}.'
+        ), None
+
+    return True, '', file_type
 
 def _extract_pdf_hyperlinks(file_data: bytes) -> str:
     urls = []
