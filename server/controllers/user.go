@@ -1,9 +1,11 @@
 package controllers
 
 import (
+	"encoding/json"
+	"errors"
 	"net/http"
-
 	"strings"
+	"time"
 
 	"github.com/gin-gonic/gin"
 
@@ -106,6 +108,98 @@ func LoginUser(db *gorm.DB) gin.HandlerFunc {
 			Name:    foundUser.Name,
 			Email:   foundUser.Email,
 			Picture: foundUser.Picture,
+			Token:   tokenString,
+		})
+	}
+}
+
+type GoogleOAuthInput struct {
+	GoogleToken string `json:"googletoken" binding:"required"`
+}
+
+type googleUserInfo struct {
+	Email   string `json:"email"`
+	Name    string `json:"name"`
+	Picture string `json:"picture"`
+}
+
+func GoogleOAuth(db *gorm.DB) gin.HandlerFunc {
+	httpClient := &http.Client{Timeout: 10 * time.Second}
+
+	return func(c *gin.Context) {
+		var input GoogleOAuthInput
+		if err := c.ShouldBindJSON(&input); err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "googletoken is required"})
+			return
+		}
+
+		req, err := http.NewRequestWithContext(
+			c.Request.Context(),
+			http.MethodGet,
+			"https://www.googleapis.com/oauth2/v3/userinfo",
+			nil,
+		)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create Google request"})
+			return
+		}
+		req.Header.Set("Authorization", "Bearer "+input.GoogleToken)
+
+		resp, err := httpClient.Do(req)
+		if err != nil {
+			c.JSON(http.StatusBadGateway, gin.H{"error": "Failed to reach Google"})
+			return
+		}
+		defer resp.Body.Close()
+
+		if resp.StatusCode != http.StatusOK {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid Google token"})
+			return
+		}
+
+		var gUser googleUserInfo
+		if err := json.NewDecoder(resp.Body).Decode(&gUser); err != nil {
+			c.JSON(http.StatusBadGateway, gin.H{"error": "Failed to parse Google user info"})
+			return
+		}
+
+		email := strings.TrimSpace(strings.ToLower(gUser.Email))
+		if email == "" {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Google account email not found"})
+			return
+		}
+
+		var user models.User
+		err = db.Where("email = ?", email).First(&user).Error
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			user = models.User{
+				Name:    strings.TrimSpace(gUser.Name),
+				Email:   email,
+				Picture: gUser.Picture,
+			}
+			if err := db.Create(&user).Error; err != nil {
+				c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create user"})
+				return
+			}
+		} else if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error"})
+			return
+		} else if gUser.Picture != "" && user.Picture != gUser.Picture {
+			db.Model(&user).Update("picture", gUser.Picture)
+			user.Picture = gUser.Picture
+		}
+
+		tokenString, err := utils.GenerateJWT(user)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to generate token"})
+			return
+		}
+
+		c.JSON(http.StatusOK, models.UserResponse{
+			ID:      user.ID,
+			Name:    user.Name,
+			Email:   user.Email,
+			Picture: user.Picture,
 			Token:   tokenString,
 		})
 	}

@@ -12,7 +12,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
 	"github.com/monisdx/ATS-Resume-Analyzer/server/database"
-	// "github.com/monisdx/ATS-Resume-Analyzer/server/database"
+	"github.com/monisdx/ATS-Resume-Analyzer/server/models"
 	"github.com/monisdx/ATS-Resume-Analyzer/server/routes"
 	// "go.mongodb.org/mongo-driver/mongo"
 )
@@ -64,9 +64,12 @@ func main() {
 	}
 
 	defer sqlDB.Close()
-    
 
-	// routes.SetProtectedRoutes(router,client)
+	if err := db.AutoMigrate(&models.User{}); err != nil {
+		log.Fatalf("failed to migrate database: %v", err)
+	}
+
+	// routes.SetProtectedRoutes(router, db)
 	routes.SetUnprotectedRoutes(router,db)
 
 
