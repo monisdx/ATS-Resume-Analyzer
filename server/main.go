@@ -69,7 +69,7 @@ func main() {
 		log.Fatalf("failed to migrate database: %v", err)
 	}
 
-	// routes.SetProtectedRoutes(router, db)
+	routes.SetProtectedRoutes(router, db)
 	routes.SetUnprotectedRoutes(router,db)
 
 

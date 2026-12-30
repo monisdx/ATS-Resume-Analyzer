@@ -24,10 +24,16 @@ def _clean(text: str) -> str:
 async def analyze_resume(
     request: Request,
     resume: UploadFile = File(..., description='Resume file — PDF or DOCX, max 5 MB'),
-    job_description: Optional[str] = Form(None, description='Job description text (provide this or jd_file)'),
-    jd_file: Optional[UploadFile] = File(None, description='Optional Job Description file — PDF or DOCX, max 5 MB'),
+    job_description: str = Form(..., description='Job description text (required)'),
     # user_id: str = Depends(get_current_user),
 ):
+    jd_text = job_description.strip()
+    if not jd_text:
+        raise HTTPException(
+            status_code=422,
+            detail='Job description cannot be empty.',
+        )
+
     nlp      = request.app.state.nlp
     embedder = request.app.state.embedder
 
@@ -43,25 +49,6 @@ async def analyze_resume(
         raise HTTPException(
             status_code=422,
             detail=f'Could not read or parse the resume: {exc}',
-        )
-
-    jd_text = (job_description or '').strip()
-    if jd_file is not None and jd_file.filename:
-        try:
-            jd_bytes = await jd_file.read()
-            jd_text, _ = parse_resume_file(jd_bytes, jd_file.filename)
-            logger.info(f"Parsed JD '{jd_file.filename}': {len(jd_text)} chars extracted")
-        except Exception as exc:
-            logger.error(f'JD file parsing failed: {exc}')
-            raise HTTPException(
-                status_code=422,
-                detail=f'Could not read or parse the job description file: {exc}',
-            )
-
-    if not jd_text.strip():
-        raise HTTPException(
-            status_code=422,
-            detail='Please provide either job_description text or a jd_file.',
         )
 
     #Full Analysis Pipeline 

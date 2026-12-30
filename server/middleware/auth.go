@@ -13,6 +13,7 @@ func AuthMiddleWare(c *gin.Context) {
 	if err!=nil{
 		c.JSON(http.StatusUnauthorized, gin.H{"error": err.Error()})
 		c.Abort()
+		return
 	}
 
 	if token == ""{
