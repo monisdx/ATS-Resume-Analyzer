@@ -19,7 +19,7 @@ export default function Default() {
   }, [location]);
 
   return (
-    <main className="relative">
+    <main className="bg-[url('/images/bg-main.svg')] bg-cover">
       <Modal />
       <Toasts />
       <Navbar />

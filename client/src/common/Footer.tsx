@@ -1,6 +1,8 @@
+import { socials } from "../constants";
+
 export default function Footer() {
   return (
-    <section className="bg-black-8 border-black-6 border">
+    <section className="bg-white">
       <div className="flex p-4 justify-between items-center gap-10 max-sm:flex-col">
         <p className="text-back">
           © {new Date().getFullYear()}. All rights reserved.
@@ -23,35 +25,3 @@ export default function Footer() {
   );
 }
 
-export const socials = [
-  {
-    id: "0",
-    title: "Discord",
-    iconUrl: "/images/socials/discord.svg",
-    url: "#",
-  },
-  {
-    id: "1",
-    title: "Twitter",
-    iconUrl: "/images/socials/twitter.svg",
-    url: "#",
-  },
-  {
-    id: "2",
-    title: "Instagram",
-    iconUrl: "/images/socials/instagram.svg",
-    url: "#",
-  },
-  {
-    id: "3",
-    title: "Telegram",
-    iconUrl: "/images/socials/telegram.svg",
-    url: "#",
-  },
-  {
-    id: "4",
-    title: "Facebook",
-    iconUrl: "/images/socials/facebook.svg",
-    url: "#",
-  },
-];
