@@ -9,7 +9,7 @@ import Layout from "../layout";
 import HomePage from "./HomePage/HomePage";
 // import ProblemListPage from "./ProblemListPage/ProblemListPage";
 // import ProblemPage from "./ProblemPage/ProblemPage";
-// import AuthPage from "./AuthPage/AuthPage";
+import AuthPage from "./AuthPage/AuthPage";
 import RefreshBoundary from "../common/RefreshBoundary";
 import ProtectedRoute, { ProtectedTypes } from "../common/ProtectedRoute";
 import ErrorPage from "./ErrorPage/ErrorPage";
@@ -28,7 +28,7 @@ const router = createBrowserRouter(
             path="/"
             element={<ProtectedRoute type={ProtectedTypes.PUBLICONLY} />}
           >
-            {/* <Route path="auth" element={<AuthPage />} /> */}
+            <Route path="auth" element={<AuthPage />} />
           </Route>
           <Route
             path="/"

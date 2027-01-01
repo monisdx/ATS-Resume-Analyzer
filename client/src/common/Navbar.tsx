@@ -22,7 +22,7 @@ const Navbar = () => {
           </Link>
         ))}
       </div>
-      <Link to="/auth" className="primary-button w-fit max-md:hidden">
+      <Link to="/auth" className="primary-button hover:primary-gradient-hover w-fit max-md:hidden">
         Sign In
       </Link>
 
@@ -48,7 +48,7 @@ const Navbar = () => {
               </Link>
             ))}
 
-            <Link to="/auth" className="primary-button w-fit flex">
+            <Link to="/auth" className="primary-button hover:primary-gradient-hover w-fit flex">
               Sign In
             </Link>
           </div>
